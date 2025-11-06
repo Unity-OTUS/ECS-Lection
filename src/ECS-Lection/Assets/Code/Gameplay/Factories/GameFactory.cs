@@ -4,10 +4,6 @@ using Code.Infrastructure._Common;
 using Code.Infrastructure._ServiceLocator;
 using Code.Infrastructure.Services.Config;
 using Code.Infrastructure.Services.Config.Configs;
-using Code.LeoECS;
-using Code.LeoECS.Components._Common;
-using Leopotam.EcsLite;
-using Leopotam.EcsLite.Entities;
 using UnityEngine;
 
 namespace Code.Gameplay.Factories
@@ -21,16 +17,11 @@ namespace Code.Gameplay.Factories
       configs = ServiceLocator.Resolve<ConfigDataService>();
     }
 
-    public void CreateKnight(OwnerId owner)
+    public void CreateKnight()
     {
       UnitConfigData data = configs.GetUnitData(UnitId.Knight);
       GameObject gameObject = Instantiate(data.Prefab, new Vector3(0, 0, 0), Quaternion.identity);
 
-      EcsWorld world = EcsStartup.World;
-      int newEntity = world.NewEntity();
-      gameObject.GetComponent<Entity>().Initialize(newEntity, world);
-      world.GetPool<OwnerTag>().Add(newEntity) = new OwnerTag { Value = owner };
-      
       UnitFacade unit = gameObject.GetComponent<UnitFacade>();
       unit.SetOwner(OwnerId.Player);
     }
@@ -39,11 +30,6 @@ namespace Code.Gameplay.Factories
     {
       UnitConfigData data = configs.GetUnitData(UnitId.Knight);
       GameObject gameObject = Instantiate(data.Prefab, new Vector3(0, 0, 10), Quaternion.identity);
-      
-      EcsWorld world = EcsStartup.World;
-      int newEntity = world.NewEntity();
-      gameObject.GetComponent<Entity>().Initialize(newEntity, world);
-      world.GetPool<OwnerTag>().Add(newEntity) = new OwnerTag { Value = OwnerId.Enemy };
       
       UnitFacade unit = gameObject.GetComponent<UnitFacade>();
       unit.SetOwner(OwnerId.Enemy);

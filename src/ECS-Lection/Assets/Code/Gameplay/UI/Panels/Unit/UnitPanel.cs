@@ -1,4 +1,3 @@
-using System;
 using Code._Core;
 using Code.Gameplay.Factories;
 using Code.Infrastructure._ServiceLocator;
@@ -22,7 +21,7 @@ namespace Code.Gameplay.UI.Panels.Unit
 
     private void CreateKnight()
     {
-      _factory.CreateKnight(OwnerId.Player);
+      _factory.CreateKnight();
     }
 
     private void CreateEnemyKnight()

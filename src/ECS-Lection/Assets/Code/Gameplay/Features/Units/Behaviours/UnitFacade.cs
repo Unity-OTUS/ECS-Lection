@@ -1,7 +1,5 @@
 ﻿using Code._Core;
 using Code.Gameplay.Features.Units.Select.Behaviours;
-using Code.LeoECS.Components;
-using Code.LeoECS.Components._Common;
 using Leopotam.EcsLite.Entities;
 using UnityEngine;
 
@@ -18,14 +16,10 @@ namespace Code.Gameplay.Features.Units.Behaviours
     {
       if (isSelected)
       {
-        var _world = Entity.GetWorld();
-        _world.GetPool<SelectedTag>().Add(Entity.Id);
         UnitSelectedVisual.UpdateVisual(isSelected);
       }
       else
       {
-        var _world = Entity.GetWorld();
-        _world.GetPool<SelectedTag>().Del(Entity.Id);
         UnitSelectedVisual.UpdateVisual(isSelected);
       }
     }
