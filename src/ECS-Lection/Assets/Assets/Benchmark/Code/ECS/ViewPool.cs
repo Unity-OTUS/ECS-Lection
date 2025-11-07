@@ -13,13 +13,13 @@ namespace Assets.Benchmark.Code.ECS
 
     void Awake()
     {
-      _root = new GameObject("ViewsRoot").transform;
-      for (int i = 0; i < prewarm; i++)
-      {
-        var go = Instantiate(viewPrefab, _root);
-        go.SetActive(false);
-        _pool.Enqueue(go.transform);
-      }
+      // _root = new GameObject("ViewsRoot").transform;
+      // for (int i = 0; i < prewarm; i++)
+      // {
+      //   var go = Instantiate(viewPrefab, _root);
+      //   go.SetActive(false);
+      //   _pool.Enqueue(go.transform);
+      // }
     }
 
     public Transform Rent()

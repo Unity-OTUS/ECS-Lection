@@ -20,7 +20,7 @@ namespace Assets.Benchmark.Code.ECS
       _systems
         .Add(new MoveSystem())
         .Add(new RandomDirectionSystem())
-        .Add(new SyncViewSystem())
+        // .Add(new SyncViewSystem())
         .Init();
 
       CreateEntities(_count);
@@ -55,11 +55,11 @@ namespace Assets.Benchmark.Code.ECS
         timerPool.Add(e).Value = Random.Range(0f, 2f);
         speedPool.Add(e).Value = 5f;
 
-        var t = _viewPool.Rent();
+        // var t = _viewPool.Rent();
         // сразу поставить стартовую позицию, чтобы было видно, что «привязалось»
-        t.position = pos;
+        // t.position = pos;
 
-        viewPool.Add(e).Transform = t;
+        // viewPool.Add(e).Transform = t;
 
         // если хочешь работать с поворотами — добавь компонент Rotation
         // rotPool.Add(e).Value = Quaternion.identity;

@@ -1,5 +1,6 @@
 ﻿using Code._Core;
 using Code.Gameplay.Features.Units.Select.Behaviours;
+using Code.LeoEcs.Components._Common;
 using Leopotam.EcsLite.Entities;
 using UnityEngine;
 
@@ -12,14 +13,18 @@ namespace Code.Gameplay.Features.Units.Behaviours
     [field: SerializeField] public UnitSelectedVisual UnitSelectedVisual { get; private set; }
     public OwnerId OwnerId {  get; private set; }
 
-    public void SetSelectedUnit(bool isSelected)
+    public void SelectUnit(bool isSelected)
     {
       if (isSelected)
       {
+        var _world = Entity.GetWorld();
+        _world.GetPool<SelectedTag>().Add(Entity.Id);
         UnitSelectedVisual.UpdateVisual(isSelected);
       }
       else
       {
+        var _world = Entity.GetWorld();
+        _world.GetPool<SelectedTag>().Del(Entity.Id);
         UnitSelectedVisual.UpdateVisual(isSelected);
       }
     }

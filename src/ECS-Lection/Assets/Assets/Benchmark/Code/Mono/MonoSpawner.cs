@@ -16,8 +16,8 @@ public class MonoSpawner : MonoBehaviour
       m.RotationSpeed = Random.Range(30f, 180f);
 
       // выдаём View
-      var view = viewPool.Rent();
-      m.View = view;
+      // var view = viewPool.Rent();
+      // m.View = view;
     }
   }
 }

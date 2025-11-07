@@ -144,7 +144,7 @@ namespace Code.Gameplay.Features.Units.Select.Behaviours
       if (unit.OwnerId != OwnerId.Player) return;
       if (!_selectedUnits.Contains(unit))
       {
-        unit.SetSelectedUnit(true);
+        unit.SelectUnit(true);
         _selectedUnits.Add(unit);
       }
     }
@@ -153,7 +153,7 @@ namespace Code.Gameplay.Features.Units.Select.Behaviours
     {
       for (int i = 0; i < _selectedUnits.Count; i++)
         if (_selectedUnits[i])
-          _selectedUnits[i].SetSelectedUnit(false);;
+          _selectedUnits[i].SelectUnit(false);;
 
       _selectedUnits.Clear();
     }

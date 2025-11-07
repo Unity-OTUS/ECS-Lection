@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8234203689033818348}
   - component: {fileID: 8391818874682284999}
-  - component: {fileID: 1188082757549054218}
   - component: {fileID: 7603466567059017583}
-  - component: {fileID: 3330973927224903180}
+  - component: {fileID: 1317778978970741346}
+  - component: {fileID: 2587402354170396326}
   - component: {fileID: 8555194362921871681}
   - component: {fileID: 3141838074753935231}
   m_Layer: 7
@@ -51,23 +51,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7dc709f19b74c1c9f42c8d4b1c98a22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Entity>k__BackingField: {fileID: 1188082757549054218}
+  <Entity>k__BackingField: {fileID: 1317778978970741346}
   <UnitAnimator>k__BackingField: {fileID: 7603466567059017583}
   <UnitSelectedVisual>k__BackingField: {fileID: 816199795916224125}
---- !u!114 &1188082757549054218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7490151634030719212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbd6a35104234e9e9fea3a91a768a571, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  installers:
-  - {fileID: 3330973927224903180}
 --- !u!114 &7603466567059017583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82,7 +68,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 6705984135796297000}
   _mesh: {fileID: 6705984135800484840}
---- !u!114 &3330973927224903180
+--- !u!114 &1317778978970741346
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -91,7 +77,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 7490151634030719212}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b51c7ee62fe5c6245bdf95be954e36f7, type: 3}
+  m_Script: {fileID: 11500000, guid: fbd6a35104234e9e9fea3a91a768a571, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  installers:
+  - {fileID: 2587402354170396326}
+--- !u!114 &2587402354170396326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7490151634030719212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef007a5ddc24d03aab72109435cae4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _transform: {fileID: 8234203689033818348}

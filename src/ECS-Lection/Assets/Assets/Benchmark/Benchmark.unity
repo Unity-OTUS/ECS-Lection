@@ -158,13 +158,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 310108211}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad761ffe1674dfd94c907d17134e880, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   viewPrefab: {fileID: 3927582345787441480, guid: 887f7693fa3f13446b9f5b5ce0639c7e, type: 3}
-  prewarm: 5000
+  prewarm: 10000
 --- !u!1 &1093673018
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c8a1b198229c5b4cbeef23a7934f490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Count: 5000
+  Count: 10000
   viewPool: {fileID: 310108213}
 --- !u!1 &1103253290
 GameObject:
@@ -513,7 +513,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2d18c4e5c034f539cdc01f19fbb9414, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _count: 5000
+  _count: 10000
   _viewPool: {fileID: 310108213}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
