@@ -10,12 +10,14 @@ namespace Code.Gameplay.Features.Units.Behaviours
   public class KnightInstaller : EntityInstaller
   {
     [SerializeField] private Transform _transform;
+    [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private UnitFacade _unitFacade;
 
     protected override void Install(Entity entity)
     {
       entity.AddData(new UnitFacadeRef { Value = _unitFacade });
-      entity.AddData(new MoveStatsComponent{
+      entity.AddData(new MoveStatsComponent
+      {
         MoveSpeed = 5,
         RotateSpeed = 800,
         StopDistance = 0.3f
@@ -29,7 +31,7 @@ namespace Code.Gameplay.Features.Units.Behaviours
         AttackInterval = 0.6f,
         SearchInterval = 0.4f,
       });
-      
+      entity.AddData(new RigidbodyRef { Value = _rigidbody });
     }
 
     protected override void Dispose(Entity entity)

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Code._Core;
 using Code.Gameplay.Features.Units.Behaviours;
+using Code.Network.Client;
 using UnityEngine;
 
 namespace Code.Gameplay.Features.Units.Select.Behaviours
@@ -141,7 +142,8 @@ namespace Code.Gameplay.Features.Units.Select.Behaviours
 
     private void AddToSelection(UnitFacade unit)
     {
-      if (unit.OwnerId != OwnerId.Player) return;
+      var profile = PlayerNetProfile.Local;
+      if (unit.OwnerId != profile.OwnerId) return;
       if (!_selectedUnits.Contains(unit))
       {
         unit.SetSelectedUnit(true);

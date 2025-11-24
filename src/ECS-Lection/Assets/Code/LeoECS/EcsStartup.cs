@@ -1,6 +1,7 @@
 ﻿using Code.LeoECS.Systems;
 using Code.LeoECS.Systems.Attack;
 using Code.LeoECS.Systems.Move;
+using Code.Network.Services.Starter;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using UnityEngine;
@@ -9,6 +10,8 @@ namespace Code.LeoECS
 {
   public class EcsStartup : MonoBehaviour
   {
+    [SerializeField] private GameStateDataNetwork gameStateDataNetwork;
+    
     private static EcsWorld _world;
     private IEcsSystems _systems;
 
@@ -21,11 +24,7 @@ namespace Code.LeoECS
         .Add(new MoveToSystem())
         .Add(new MeleeAttackSystem())
         .Add(new DamageSystem())
-        .Add(new DeathSystem())
-
-#if UNITY_EDITOR
-        .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem());
-#endif
+        .Add(new DeathSystem());
     }
 
     private void Start()

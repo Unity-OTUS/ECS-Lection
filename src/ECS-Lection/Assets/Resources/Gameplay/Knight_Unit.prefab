@@ -95,6 +95,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _transform: {fileID: 8234203689033818348}
+  _rigidbody: {fileID: 3141838074753935231}
   _unitFacade: {fileID: 8391818874682284999}
 --- !u!136 &8555194362921871681
 CapsuleCollider:

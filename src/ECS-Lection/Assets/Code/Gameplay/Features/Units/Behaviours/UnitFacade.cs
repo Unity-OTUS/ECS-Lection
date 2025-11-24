@@ -2,6 +2,7 @@
 using Code.Gameplay.Features.Units.Select.Behaviours;
 using Code.LeoECS.Components;
 using Code.LeoECS.Components._Common;
+using Code.Network.Client;
 using Leopotam.EcsLite.Entities;
 using UnityEngine;
 

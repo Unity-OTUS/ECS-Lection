@@ -1,33 +1,30 @@
-using System;
-using Code._Core;
-using Code.Gameplay.Factories;
-using Code.Infrastructure._ServiceLocator;
+using Code.Network;
+using Code.Network.Client;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Code.Gameplay.UI.Panels.Unit
 {
   public class UnitPanel : MonoBehaviour
   {
     [SerializeField] private Button _knightButton;
-    [SerializeField] private Button _knightEnemyButton;
-    private GameFactory _factory;
 
     private void Awake()
     {
-      _factory = ServiceLocator.Resolve<GameFactory>();
-      _knightButton.onClick.AddListener(CreateKnight);
-      _knightEnemyButton.onClick.AddListener(CreateEnemyKnight);
+      _knightButton.onClick.AddListener(OnKnightClicked);
     }
 
-    private void CreateKnight()
+    private void OnKnightClicked()
     {
-      _factory.CreateKnight(OwnerId.Player);
-    }
+      var profile = PlayerNetProfile.Local;
+      if (profile == null)
+      {
+        Debug.LogWarning("[UnitPanel] No local PlayerNetProfile yet");
+        return;
+      }
 
-    private void CreateEnemyKnight()
-    {
-      _factory.CreateEnemyKnight();
+      profile.RpcRequestSpawnUnit();
     }
   }
 }
